@@ -1,36 +1,131 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Assignment Processing System
 
-## Getting Started
+A production-style **full-stack Next.js application** where students submit assignments and teachers review and grade them. The project is designed to demonstrate **real-world backend architecture**, **asynchronous processing**, and **AWS service integration** — not just CRUD screens.
 
-First, run the development server:
+This repository is intentionally built with **clear separation of concerns**, **event-driven design**, and **cloud-native patterns**, making it suitable for learning, interviews, and portfolio review.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## 🎯 Project Goals
+
+* Demonstrate how modern web applications handle **file uploads at scale**
+* Show **asynchronous background job processing** using queues
+* Implement **event-driven notifications** instead of tightly coupled logic
+* Use AWS services with **clear justification**, not just for buzzwords
+* Build something that can be confidently **explained in interviews**
+
+---
+
+## 🧠 Core Concepts Demonstrated
+
+* Role-based authentication (Student / Teacher)
+* Secure file storage using cloud object storage
+* Background job queues for long-running tasks
+* Event-based notifications
+* Monitoring and logging for production readiness
+
+---
+
+## 🧱 Tech Stack
+
+### Frontend
+
+* **Next.js (App Router)**
+* React
+* TypeScript
+
+### Backend
+
+* Next.js API Routes
+* JWT-based authentication
+* MongoDB
+
+### Cloud & Infrastructure (AWS)
+
+* **S3** – Assignment file storage
+* **SQS** – Background job queue for assignment processing
+* **SNS** – Event broadcasting (assignment submitted / graded)
+* **SES** – Transactional emails
+* **CloudWatch** – Logs, metrics, and error monitoring
+
+---
+
+## 👥 User Roles
+
+### Student
+
+* Register and log in
+* Upload assignment files (PDF)
+* View assignment status
+* Receive email notifications
+
+### Teacher
+
+* View submitted assignments
+* Download assignment files
+* Grade assignments and add remarks
+* Trigger notifications when grading is complete
+
+---
+
+## 🔄 High-Level System Flow
+
+1. Student uploads assignment
+2. File is stored in **AWS S3**
+3. Assignment metadata is saved in **MongoDB**
+4. A background job is pushed to **AWS SQS**
+5. Worker processes the assignment asynchronously
+6. Status updates are persisted
+7. Events are published to **AWS SNS**
+8. **AWS SES** sends notification emails
+9. **CloudWatch** records logs and errors throughout the flow
+
+This design ensures the system remains responsive and scalable.
+
+---
+
+## 📂 Project Structure (Simplified)
+
+```
+src/
+  app/            # Next.js App Router
+  api/            # Backend API routes
+  lib/            # Utilities (DB, AWS clients, helpers)
+  models/         # MongoDB models
+  services/       # Business logic (queue, email, events)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚫 What This Project Intentionally Avoids
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* No Firebase shortcuts
+* No fake microservices
+* No unnecessary AWS services
+* No synchronous file processing
+* No tutorial-style abstractions
 
-## Learn More
+Every tool and pattern used here has a **clear reason**.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📌 Why This Project Matters
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This is not just random CRUD operations. This project goes further by focusing on:
 
-## Deploy on Vercel
+* **Asynchronous systems**
+* **Scalable architecture**
+* **Production-style error handling**
+* **Cloud-native design decisions**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Getting Started (Coming Soon)
+
+Setup instructions, environment variables, and local development steps will be added as the project evolves.
+
+---
+
+## 📄 License
+
+This project is for educational and portfolio purposes.
